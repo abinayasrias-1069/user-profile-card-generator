@@ -1,0 +1,18 @@
+{
+  "name": "profile-cards",
+  "version": "1.0.0",
+  "description": "A form that becomes a shareable profile card: server-side checks, tidying and HTML (Workora practice task)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node check-api.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

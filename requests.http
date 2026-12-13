@@ -1,0 +1,40 @@
+# Sample requests for the Profile Cards API.
+# In VS Code, install the "REST Client" extension and click "Send Request" above a request.
+
+@base = http://localhost:3000
+
+### The newest cards
+GET {{base}}/api/profiles
+
+### Make a card (messy on purpose: the server should tidy the name and the skills)
+POST {{base}}/api/profiles
+Content-Type: application/json
+
+{
+  "name": "  Meera   Iyer ",
+  "bio": "Second-year computer science student. I like small tools that save people time.",
+  "skills": "JavaScript, node.js, SQL, javascript, , Git",
+  "links": {
+    "github": "https://github.com/meera-example",
+    "linkedin": "https://www.linkedin.com/in/meera-example",
+    "website": ""
+  }
+}
+
+### Missing name and a bad link: expect 400 with fields.name and fields.website
+POST {{base}}/api/profiles
+Content-Type: application/json
+
+{ "name": " ", "skills": "Python", "links": { "website": "javascript:alert(1)" } }
+
+### HTML in the name: the card page must show it as text
+POST {{base}}/api/profiles
+Content-Type: application/json
+
+{ "name": "Test <b>Bold</b>", "skills": "HTML" }
+
+### A card page: paste a slug from an answer above
+GET {{base}}/p/PASTE-A-SLUG
+
+### A card that does not exist: expect 404
+GET {{base}}/p/no-such-person-0000
